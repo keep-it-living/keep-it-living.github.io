@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103d2d">
+  <meta name="description" content="Explore the rainforest film, compare plant rescues, and follow the water cycle inside a terrarium.">
+  <meta property="og:title" content="Keep It Living">
+  <title>Keep It Living</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the exhibit</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="#main"><span class="brand-leaf" aria-hidden="true"></span> Keep It Living</a>
+      <nav aria-label="Exhibit">
+        <a href="#film">Film</a>
+        <a href="#rescue">Plant rescues</a>
+        <a href="#terrarium">Terrarium</a>
+        <a href="#decision">Our decision</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="forest">
+      <section class="hero frame" aria-labelledby="title">
+        <div class="hero-copy">
+          <p class="eyebrow">Rainforest project</p>
+          <h1 id="title">Keep it<br><em>living.</em></h1>
+          <p>Should we protect the rainforest we have or plant a new one?</p>
+          <a class="button bright" href="#decision">Weigh the evidence</a>
+        </div>
+        <div class="film" id="film">
+          <div class="screen">
+            <video id="project-film" controls playsinline preload="metadata" poster="media/film-poster.jpg" aria-label="Keep It Living project film">
+              <source src="media/keep-it-living.mp4?v=terrarium-preview" type="video/mp4">
+              <a href="media/keep-it-living.mp4?v=terrarium-preview">Download the project film</a>
+            </video>
+            <button class="play-overlay" id="play-film" type="button">
+              <i aria-hidden="true"></i><span>Play project film</span>
+            </button>
+          </div>
+          <div class="film-caption"><span>Motion Edition</span><span>2 min 24 sec · On-screen captions</span></div>
+          <p id="film-status" class="sr-only" role="status"></p>
+        </div>
+      </section>
+    </div>
+      <section class="chapter-section" aria-labelledby="chapters-title">
+        <div class="frame">
+          <h2 id="chapters-title">Jump to a chapter</h2>
+          <div class="chapters" id="chapters" role="group" aria-label="Film chapters">
+            <button type="button" data-time="2" aria-current="true"><span>The question</span><small>0:02</small></button>
+            <button type="button" data-time="7.458333"><span>Biodiversity</span><small>0:07</small></button>
+            <button type="button" data-time="39.416667"><span>Plant rescues</span><small>0:39</small></button>
+            <button type="button" data-time="70.458333"><span>Terrariums</span><small>1:10</small></button>
+            <button type="button" data-time="81.583333"><span>Rainforest Trust</span><small>1:22</small></button>
+            <button type="button" data-time="92.125"><span>Evaluation</span><small>1:32</small></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section rescue frame" id="rescue" aria-labelledby="rescue-title">
+        <div class="section-intro">
+          <p class="eyebrow">Plant rescue</p>
+          <h2 id="rescue-title">Care for what<br><em>we have.</em></h2>
+          <p>Choose a plant, then drag the handle to compare our photos.</p>
+        </div>
+        <div class="rescue-body">
+          <div class="plant-picker" role="group" aria-label="Choose a plant to compare">
+            <button type="button" data-plant="monstera" aria-pressed="true">Monstera</button>
+            <button type="button" data-plant="lily" aria-pressed="false">Peace lily</button>
+            <button type="button" data-plant="orchid" aria-pressed="false">Orchid</button>
+          </div>
+          <figure class="photo-comparison">
+            <div class="compare" id="photo-compare" style="--position: 50%">
+              <img id="photo-after" src="media/monstera-after.webp" alt="The main Monstera cutting after propagation" width="860" height="1147" decoding="async">
+              <img id="photo-before" class="image-before" src="media/monstera-before.webp" alt="The original Monstera before propagation" width="860" height="1147" decoding="async">
+              <span class="compare-label before-label" id="before-label">Before</span>
+              <span class="compare-label after-label" id="after-label">After</span>
+              <div class="compare-divider" aria-hidden="true"><span>↔</span></div>
+              <label class="sr-only" for="plant-divider">Before and after image divider</label>
+              <input id="plant-divider" type="range" min="0" max="100" value="50" aria-valuetext="Equal view of before and after">
+            </div>
+            <figcaption aria-live="polite" id="plant-story">A root check showed rot, so we took two cuttings that could grow new roots.</figcaption>
+          </figure>
+          <figure class="backup" id="backup">
+            <img src="media/backup.webp" alt="The smaller backup Monstera cutting" width="650" height="867" decoding="async">
+            <figcaption><strong>The smaller cutting</strong><span>We kept it as a backup.</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="terrarium-band" id="terrarium" aria-labelledby="terrarium-title">
+        <div class="frame section lab">
+          <div class="lab-visual" id="cycle-visual" data-phase="light">
+            <div class="lab-orbit" aria-hidden="true"></div>
+            <div class="sunlight" aria-hidden="true"></div>
+            <img src="media/terrarium.webp?v=preview" alt="Our closed terrarium with plants and condensation on the glass" width="900" height="1200" loading="lazy">
+            <div class="lab-particles" aria-hidden="true">
+              <span style="--i:0;--x:26;--y:57"></span><span style="--i:1;--x:59;--y:39"></span>
+              <span style="--i:2;--x:63;--y:61"></span><span style="--i:3;--x:48;--y:47"></span>
+              <span style="--i:4;--x:38;--y:70"></span><span style="--i:5;--x:72;--y:55"></span>
+            </div>
+            <span id="cycle-badge" class="lab-badge">Light enters</span>
+          </div>
+          <div class="lab-text">
+            <p class="eyebrow">Terrarium lab</p>
+            <h2 id="terrarium-title">Rain in<br><em>a jar.</em></h2>
+            <p>Tap a step to follow what happens to the water inside our closed terrarium.</p>
+            <div id="cycle-steps" class="step-list" role="group" aria-label="Water cycle steps">
+              <button type="button" data-phase="light" aria-pressed="true">Light</button>
+              <button type="button" data-phase="vapour" aria-pressed="false">Vapour</button>
+              <button type="button" data-phase="drops" aria-pressed="false">Drops</button>
+              <button type="button" data-phase="soil" aria-pressed="false">Soil</button>
+            </div>
+            <div class="step-copy" aria-live="polite">
+              <h3 id="cycle-heading">Light powers growth</h3>
+              <p id="cycle-description">Light passes through the glass. Plants use it to make sugars and grow.</p>
+            </div>
+            <button class="button dark" id="play-cycle" type="button" aria-pressed="false">Play the whole cycle</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section decision frame" id="decision" aria-labelledby="decision-title">
+        <div class="section-intro decision-intro">
+          <p class="eyebrow">The evaluation</p>
+          <h2 id="decision-title">Put the evidence<br><em>to the test.</em></h2>
+          <p>Choose the situation and what matters most. Then compare both options.</p>
+        </div>
+        <div class="decision-body">
+          <div class="decision-controls">
+            <fieldset>
+              <legend>What’s there now?</legend>
+              <div class="switch">
+                <label><input type="radio" name="land" value="standing" checked><span>Standing forest</span></label>
+                <label><input type="radio" name="land" value="cleared"><span>Cleared land</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>What matters most?</legend>
+              <div class="switch">
+                <label><input type="radio" name="priority" value="habitat" checked><span>Habitat</span></label>
+                <label><input type="radio" name="priority" value="carbon"><span>Carbon</span></label>
+                <label><input type="radio" name="priority" value="time"><span>Time</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="evidence" aria-live="polite">
+            <article class="option forest-option" id="protect-option" data-relevant="true">
+              <p class="eyebrow">Protection</p>
+              <h3>Keep existing forest</h3>
+              <p id="protect-evidence">Mature trees already provide places for birds, insects and epiphytes to live.</p>
+            </article>
+            <article class="option plant-option" id="plant-option" data-relevant="false">
+              <p class="eyebrow">Planting</p>
+              <h3>Grow native trees</h3>
+              <p id="plant-evidence">Planting can bring habitat back to cleared land, and complex forest homes take time to develop.</p>
+            </article>
+          </div>
+          <div class="verdict">
+            <button type="button" id="reveal-verdict" class="button dark" aria-expanded="false" aria-controls="verdict-copy">Reveal our verdict</button>
+            <div id="verdict-copy" hidden>
+              <h3>Protect the rainforest we already have.</h3>
+              <p>Our question was about a forest that’s still standing. Protection keeps its wildlife homes, food webs and stored carbon in place today. Planting can help cleared land recover over time.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="charity" id="charity" aria-labelledby="charity-title">
+        <div class="frame charity-inner">
+          <div>
+            <p class="eyebrow">Our chosen charity</p>
+            <h2 id="charity-title">Rainforest Trust</h2>
+            <p>We’re donating to Rainforest Trust because it works with local and Indigenous partners to keep forests standing.</p>
+            <a class="button bright" href="https://www.rainforesttrust.org/our-impact/our-approach/">See how it protects forests</a>
+          </div>
+          <figure class="charity-photo">
+            <img src="media/canande.webp" alt="Cloud forest near Mindo in Ecuador" width="1120" height="524" loading="lazy">
+            <figcaption>Cloud forest near Mindo, Ecuador</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+    <footer class="frame footer">
+      <span>Keep It Living</span>
+      <details>
+        <summary>Sources and credits</summary>
+        <div class="sources">
+          <p>Plant and terrarium photos supplied by the project group. Photos are cropped or framed for display.</p>
+          <p><a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Amazon_Rainforest.jpg">Amazon photograph by lubasi</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></p>
+          <p><a href="https://commons.wikimedia.org/wiki/File:Andean_cloudforest_-_Mindo.jpg">Mindo photograph by Jasmine Nears</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></p>
+          <p><a href="https://pubmed.ncbi.nlm.nih.gov/34882461/">Tropical forest recovery study</a> · <a href="https://yardandgarden.extension.iastate.edu/how-to/how-create-and-care-terrarium">Terrarium water cycle</a> · <a href="media/film-credits.txt">Full film credits</a></p>
+        </div>
+      </details>
+    </footer>
+</body>
+</html>

@@ -105,6 +105,7 @@ h2 em { color: #3f754d; font-weight: inherit; }
 }
 .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 52%; }
 .compare .image-before { clip-path: inset(0 calc(100% - var(--position)) 0 0); }
+.compare #photo-before[src$="/orchid-before.webp"] { object-position: center bottom; }
 .compare-label {
   position: absolute; top: .77rem; padding: .29rem .61rem; border-radius: .35rem; pointer-events: none; color: white;
   background: #153f30e8; font-size: .83rem; font-weight: 730; z-index: 1;
